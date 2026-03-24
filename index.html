@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>21级商英谈判课程 — 学生利益观分析报告</title>
+    <style>
+        :root {
+            --bg: #0f0f23;
+            --card-bg: #1a1a35;
+            --card-border: #2a2a4a;
+            --text: #e0e0ff;
+            --text-muted: #8888aa;
+            --accent: #4ECDC4;
+            --accent2: #FF6B6B;
+            --gradient1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ── 头部 ── */
+        .header {
+            background: var(--gradient1);
+            padding: 50px 40px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .header h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            position: relative;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.85;
+            margin-top: 10px;
+            position: relative;
+        }
+
+        /* ── 导航 ── */
+        .nav {
+            background: #151530;
+            padding: 15px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .nav-item {
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        .nav-item:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: rgba(78, 205, 196, 0.1);
+        }
+
+        /* ── 主区域 ── */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        /* ── 汇总表 ── */
+        .summary-section {
+            margin-bottom: 40px;
+        }
+        .summary-section h2 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+        }
+        .summary-table th {
+            background: #252545;
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+            font-weight: 600;
+        }
+        .summary-table td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .summary-table tr:hover {
+            background: rgba(78, 205, 196, 0.05);
+        }
+        .team-cell {
+            text-align: left;
+            font-weight: 600;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .dominant-cell {
+            color: var(--accent);
+            font-weight: 700;
+        }
+        .score-cell {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ── 全局对比图 ── */
+        .global-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .global-chart-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+        }
+        .global-chart-box h3 {
+            margin-bottom: 15px;
+            color: var(--accent);
+        }
+        .global-chart-box img {
+            width: 100%;
+            border-radius: 8px;
+        }
+
+        /* ── 小组卡片 ── */
+        .group-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .group-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(78, 205, 196, 0.1);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #1e1e3f 0%, #2a1a3f 100%);
+            border-bottom: 1px solid var(--card-border);
+        }
+        .card-header h2 {
+            font-size: 1.4em;
+            color: #fff;
+        }
+        .members {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .verdict {
+            text-align: center;
+            min-width: 180px;
+        }
+        .verdict-label {
+            font-size: 0.8em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        .verdict-value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+        .confidence-bar {
+            height: 6px;
+            background: #333355;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .confidence-fill {
+            height: 100%;
+            background: var(--gradient2);
+            border-radius: 3px;
+            transition: width 1s ease;
+        }
+        .confidence-text {
+            font-size: 0.75em;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .card-body {
+            padding: 25px 30px;
+        }
+
+        .charts-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        .chart-box {
+            text-align: center;
+        }
+        .chart-box h3 {
+            margin-bottom: 12px;
+            font-size: 1.05em;
+            color: var(--accent);
+        }
+        .chart-box img {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--card-border);
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+        .detail-section h3 {
+            font-size: 1.05em;
+            color: var(--accent);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .dim-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88em;
+        }
+        .dim-table th {
+            background: #252545;
+            padding: 10px;
+            text-align: left;
+        }
+        .dim-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--card-border);
+            vertical-align: top;
+        }
+        .dim-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .kw-tag {
+            display: inline-block;
+            background: rgba(78, 205, 196, 0.15);
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin: 2px 4px;
+            font-size: 0.85em;
+            color: var(--accent);
+        }
+        .text-muted { color: var(--text-muted); }
+
+        .tfidf-list {
+            color: var(--text-muted);
+            font-size: 0.9em;
+            line-height: 1.8;
+        }
+
+        /* ── 转录文本 ── */
+        .transcript-section {
+            margin-bottom: 20px;
+        }
+        .transcript-section h3 {
+            font-size: 1.05em;
+            color: var(--accent);
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .transcript-toggle {
+            background: rgba(78, 205, 196, 0.1);
+            border: 1px solid var(--card-border);
+            color: var(--accent);
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+        .transcript-toggle:hover {
+            background: rgba(78, 205, 196, 0.2);
+            border-color: var(--accent);
+        }
+        .transcript-content {
+            display: none;
+            margin-top: 10px;
+        }
+        .transcript-content.show {
+            display: block;
+        }
+        .transcript-box {
+            background: #12122a;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 12px;
+        }
+        .transcript-box .source-label {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .transcript-box .source-label .badge {
+            background: rgba(78, 205, 196, 0.2);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 0.8em;
+        }
+        .transcript-box p {
+            color: var(--text-muted);
+            font-size: 0.88em;
+            line-height: 1.8;
+            max-height: 200px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+        .transcript-box p::-webkit-scrollbar {
+            width: 4px;
+        }
+        .transcript-box p::-webkit-scrollbar-thumb {
+            background: var(--card-border);
+            border-radius: 2px;
+        }
+
+        /* ── 页脚 ── */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.85em;
+            border-top: 1px solid var(--card-border);
+            margin-top: 40px;
+        }
+
+        /* ── 响应式 ── */
+        @media (max-width: 900px) {
+            .charts-row, .global-charts { grid-template-columns: 1fr; }
+            .card-header { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📊 21级商英谈判课程 — 学生利益观分析报告</h1>
+    <p>基于谈判计划书与汇报PPT的关键词分析与六维度利益观评估</p>
+</div>
+
+<nav class="nav">
+    <a class="nav-item" href="#summary">📋 汇总</a>
+    <a class="nav-item" href="#group-0">商英211 风雨</a>
+<a class="nav-item" href="#group-1">商英211商务谈</a>
+<a class="nav-item" href="#group-2">商英211如来佛</a>
+<a class="nav-item" href="#group-3">商英211煎炸炖</a>
+<a class="nav-item" href="#group-4">商英212-迪士</a>
+<a class="nav-item" href="#group-5">商英212乌托邦</a>
+<a class="nav-item" href="#group-6">商英212取个名</a>
+<a class="nav-item" href="#group-7">商英213班校内</a>
+<a class="nav-item" href="#group-8">商英214 棒棒</a>
+<a class="nav-item" href="#group-9">商英214 艰难</a>
+<a class="nav-item" href="#group-10">商英214班 p</a>
+
+</nav>
+
+<div class="container">
+    <!-- 汇总 -->
+    <div class="summary-section" id="summary">
+        <h2>📋 全班汇总</h2>
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>小组</th>
+                    <th>经济利益</th><th>合作共赢</th><th>公平公正</th><th>长期关系</th><th>社会责任</th><th>竞争对抗</th>
+                    <th>主导利益观</th>
+                    <th>置信度</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td class="team-cell">商英211 风雨交加组</td>
+            <td class="score-cell">5.3</td><td class="score-cell">6.4</td><td class="score-cell">0.9</td><td class="score-cell">2.7</td><td class="score-cell">0.0</td><td class="score-cell">4.5</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>64%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英211商务谈判组</td>
+            <td class="score-cell">5.5</td><td class="score-cell">5.6</td><td class="score-cell">2.5</td><td class="score-cell">1.8</td><td class="score-cell">0.0</td><td class="score-cell">5.2</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>56%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英211如来佛祖</td>
+            <td class="score-cell">6.4</td><td class="score-cell">7.1</td><td class="score-cell">3.1</td><td class="score-cell">5.9</td><td class="score-cell">0.0</td><td class="score-cell">4.6</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>71%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英211煎炸炖组</td>
+            <td class="score-cell">5.0</td><td class="score-cell">5.7</td><td class="score-cell">1.0</td><td class="score-cell">4.2</td><td class="score-cell">1.0</td><td class="score-cell">4.4</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>57%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英212-迪士尼在逃王子公组</td>
+            <td class="score-cell">6.7</td><td class="score-cell">6.2</td><td class="score-cell">3.3</td><td class="score-cell">4.8</td><td class="score-cell">3.2</td><td class="score-cell">4.1</td>
+            <td class="dominant-cell">经济利益导向</td>
+            <td>67%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英212乌托邦邦邦队</td>
+            <td class="score-cell">2.5</td><td class="score-cell">7.0</td><td class="score-cell">0.0</td><td class="score-cell">5.0</td><td class="score-cell">0.0</td><td class="score-cell">5.0</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>70%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英212取个名有那么难吗队</td>
+            <td class="score-cell">6.9</td><td class="score-cell">6.6</td><td class="score-cell">2.0</td><td class="score-cell">3.4</td><td class="score-cell">0.9</td><td class="score-cell">4.5</td>
+            <td class="dominant-cell">经济利益导向</td>
+            <td>69%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英213班校内谈判实习材料</td>
+            <td class="score-cell">3.9</td><td class="score-cell">6.7</td><td class="score-cell">1.1</td><td class="score-cell">1.9</td><td class="score-cell">1.9</td><td class="score-cell">3.1</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>67%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英214 棒棒队</td>
+            <td class="score-cell">5.1</td><td class="score-cell">4.3</td><td class="score-cell">3.6</td><td class="score-cell">3.7</td><td class="score-cell">0.5</td><td class="score-cell">4.0</td>
+            <td class="dominant-cell">经济利益导向</td>
+            <td>51%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英214 艰难险组</td>
+            <td class="score-cell">5.2</td><td class="score-cell">7.1</td><td class="score-cell">2.5</td><td class="score-cell">4.6</td><td class="score-cell">1.8</td><td class="score-cell">4.3</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>71%</td>
+        </tr>
+        <tr>
+            <td class="team-cell">商英214班 poly满意组</td>
+            <td class="score-cell">3.0</td><td class="score-cell">6.4</td><td class="score-cell">2.1</td><td class="score-cell">3.6</td><td class="score-cell">0.0</td><td class="score-cell">4.4</td>
+            <td class="dominant-cell">合作共赢导向</td>
+            <td>64%</td>
+        </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 全局对比图 -->
+    <div class="global-charts">
+        <div class="global-chart-box">
+            <h3>📊 维度对比柱状图</h3>
+            <img src="charts/comparison_bar.png" alt="对比柱状图" loading="lazy">
+        </div>
+        <div class="global-chart-box">
+            <h3>🗺 维度热力图</h3>
+            <img src="charts/heatmap.png" alt="热力图" loading="lazy">
+        </div>
+    </div>
+
+    <!-- 各小组详情 -->
+    
+        <div class="group-card" id="group-0">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英211商务谈判实习资料 - 商英211 风雨交加组</h2>
+                    <p class="members">👥 成员：陈炜、杨淑涵、梁辰、冼雨俊</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:64%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 64%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_0.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_0.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>5.3</td>
+                <td><span class="kw-tag">折扣(12)</span>、<span class="kw-tag">价格(8)</span>、<span class="kw-tag">预算(2)</span>、<span class="kw-tag">支出(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>6.4</td>
+                <td><span class="kw-tag">我们(18)</span>、<span class="kw-tag">合作(11)</span>、<span class="kw-tag">双方(7)</span>、<span class="kw-tag">共赢(2)</span>、<span class="kw-tag">互利(2)</span>、<span class="kw-tag">配合(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>0.9</td>
+                <td><span class="kw-tag">合理(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>2.7</td>
+                <td><span class="kw-tag">长期(5)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.0</td>
+                <td><span class="text-muted">无命中</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.5</td>
+                <td><span class="kw-tag">优势(6)</span>、<span class="kw-tag">策略(4)</span>、<span class="kw-tag">竞争(2)</span>、<span class="kw-tag">对手(2)</span>、<span class="kw-tag">控制(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">我們(0.26)、谈判(0.26)、餐饮店(0.16)、社团(0.13)、团购(0.11)、菜品(0.11)、折扣(0.11)、订餐(0.08)、小组(0.07)、商务谈判(0.06)、麻辣烫(0.06)、我们(0.06)、对方(0.06)、合作(0.06)、這個(0.06)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>1781</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-陈炜_杨淑涵_梁辰_冼雨俊.docx</div>
+                <p>为了更好地开展本次商务谈判实践，我们小组特制定以下计划书：
+一、谈判实践对象与内容
+本次商务谈判实践对象为餐饮店张老板，谈判内容为双方在团购餐价格上的折扣以及菜品的选择。
+二、信息收集
+在商务谈判前，我们进行了以下的信息收集：
+1.目标餐饮店的价目表、以往推出过的团购活动。
+2.同类型餐饮店的价目表以及团购活动。
+3.社团中有订餐意愿的人数和最多可获得的经费支出。
+三、谈判目标
+1.最高目标：餐饮店愿意以八折的优惠承包我们的订餐，我们长期寻求对方合作，实现互利共赢。
+2.可能目标：对餐饮店菜品有自主选择权，能满足社员的不同口味需求。
+3.基本目标：拿到折扣，以不超过社团预算的价格订下本次团购餐。
+四、双方的隐蔽议程
+我们会私下沟通餐品的交付方式，由店家送进学校或者我们社团派人去店面自取。以及支付方式和具体是否要开发票方便我们社团登记入账。
+五、谈判策略与应对措施
+谈判策略
+1. 强调数量优势：在谈判过程中，我们可以强调自己的团购数量优势，提出如果能够达成更高的折扣，社团的订餐人数也会增多，而且还倾向于长期合作。
+2. 比较竞争对手：我们可以通过对其他餐饮店对的调查和分析，了解其团购折扣的水平， 使店家具有同行比较的危机感，愿意让以更大折扣。
+3. 强调自身身份：可以证明自己是仲恺农业工程学院的正规社团，提出如果能够达成更高的折扣，会在社团中宣传该店的菜品，也会帮忙在学校宣传该餐饮店。
+应对措施
+1.在谈判中突发状况出现时，首先要保持冷静，不要慌张，以免被对方看出，进而乘胜追击。
+2.在冷静下来后，需要对突发状况进行分析，找出其根本原因，剖析对方这么做的目的是什么，进而商量或者瓦解。
+3.在对方单独对某个小组成员步步紧逼的时候，我们可以小组合作，让其他组员来应对对方的架势，以免落于下风使谈判失利。</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-陈炜_杨淑涵_梁辰_冼雨俊.pptx</div>
+                <p>商务谈判实践汇报
+谈判小组人员
+商英211陈炜
+商英211梁辰
+商英211冼雨俊
+商英211杨淑涵
+CONTENTS
+01
+谈判成员的介绍与分析
+02
+商务实践计划书
+03
+谈判视频
+04
+总结
+谈判成员介绍与分析
+01
+优势
+劣势
+人员分析
+谈判对象
+(麻辣烫店老板)
+1.菜品口味多元。麻辣烫在保持传统麻辣口味的同时，也推出了骨汤和番茄等不同口味，适应不同地域和人群的需求。
+2.价格亲民。麻辣烫的价格相对亲民，适合大众消费。
+3.方便快捷。麻辣烫具有快速烹饪的特点，适合快速解决用餐问题的需求。
+1.相比校内价格偏高。（校内10元起做，校外15元起做）
+2.缺乏新品开发能力。大多都是固定菜品。
+张老板：麻辣烫店老板，店内生意一般，大多都是年轻人光顾，需要更多的客源以及需要加大宣传力度。
+谈判小组
+1.团购数量优势。社团的订餐人数多，而且还倾向于长期合作。
+2.群体都是大学生。会帮忙在学校宣传该餐饮店。
+1.用餐时间不固定
+2.没有固定收入，不能接受价格太高。
+1.陈炜：谈判主力，冷静理智，经常光顾店铺，了解店内情况，有利于促成合作。
+2.梁辰：辅助陈炜谈判，通情达理，心思缜密，经常光顾店铺，了解店内情况，有利于促成合作。
+3.杨淑涵：有想法，提出合理建议促成双方合作。
+商务实践计划书
+02
+一、谈判实践对象与内容
+本次商务谈判实践对象为餐饮店张老板，谈判内容为双方在团购餐价格上的折扣以及菜品的选择。
+二、谈判目标
+最高目标
+餐饮店愿意以八折的优惠承包我们的订餐，我们长期寻求对方合作，实现互利共赢。
+可能目标
+对餐饮店菜品有自主选择权，能满足社员的不同口味需求。
+基本目标
+拿到折扣，以不超过社团预算的价格订下本次团购餐。
+三、双方的隐蔽议程
+我们会私下沟通餐品的交付方式，由店家送进学校或者我们社团派人去店面自取。以及支付方式和具体是否要开发票方便我们社团登记入账。
+四、谈判策
+... (共1482字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-陈炜_杨淑涵_梁辰_冼雨俊.mp4</div>
+                <p>我們現在是要幫助世人和國民的談所以我們想聊一下這個團購的最後那你把人家想有一些什麼樣的平衡會大概平均北周會來這邊有消費的資訊如果每次給我們打賬的東西對我們來說還是會有一點傷害如果你們把這個東西一周或每個月來進行那我覺得這個東西還可以我想不讓他們太不願意開領導團購買你也要幫助國唱四年其實差別這個東西如果一人去唱其實很難去滿足所有的設定所以如果你們有什麼感覺不錯的話應該跟我講不講而且我們就是作為學生我們也希望是店裡更能受精神更好唱就是對我們什麼會做事對我們誰會擦手大家會有看的話我們是說可以做五十塊我們是說之下我們只要直接吃點吃那有些人說這全都是大廚吃大餐因為我們都吃太多了我們都要有一點情緒你說進下一屆團購大餐的話我會搞一點的不行因為其實我們做出一些像主持大餐一樣我們有其他的一個大陪的話我們也想不出什麼像學生在那裡想不出一個玩意的事情那我們也想要推文就是我們店的文件我們可以發他們的文件可以跟他們宣傳提起個讚送給民眾吃這個活動都幫我考慮一下我今天試想要好有然後我幫朋友他會進訪問你我們就謝謝老闆那他希望你們就不被動作失敗謝謝老闆生學問你在哪兒那裡有些上上去的話有些叫你喜歡什麼事情而且這個菜品是你也喜歡的老闆就是為了看一些上下你想用那個吃大一點的生物增加菜品的狼狗這樣比較大我覺得可以加上我們看一些人家看一些看一些爽和的加上一些對我看到他們上來有什麼反後我們還要給人家表演想這樣給我們以後時候可以拿自製的他們要拿在這個場上</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-1">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英211商务谈判实习资料 - 商英211商务谈判组</h2>
+                    <p class="members">👥 成员：见文件名</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:56%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 56%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_1.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_1.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>5.5</td>
+                <td><span class="kw-tag">价格(16)</span>、<span class="kw-tag">买(4)</span>、<span class="kw-tag">报价(2)</span>、<span class="kw-tag">性价比(2)</span>、<span class="kw-tag">贵(2)</span>、<span class="kw-tag">利润(1)</span>、<span class="kw-tag">降价(1)</span>、<span class="kw-tag">差价(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>5.6</td>
+                <td><span class="kw-tag">我们(18)</span>、<span class="kw-tag">合作(6)</span>、<span class="kw-tag">双方(4)</span>、<span class="kw-tag">互利(2)</span>、<span class="kw-tag">一起(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>2.5</td>
+                <td><span class="kw-tag">合理(3)</span>、<span class="kw-tag">原则(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>1.8</td>
+                <td><span class="kw-tag">长期(1)</span>、<span class="kw-tag">未来(1)</span>、<span class="kw-tag">品牌(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.0</td>
+                <td><span class="text-muted">无命中</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>5.2</td>
+                <td><span class="kw-tag">策略(14)</span>、<span class="kw-tag">优势(4)</span>、<span class="kw-tag">竞争(2)</span>、<span class="kw-tag">让步(2)</span>、<span class="kw-tag">进攻(2)</span>、<span class="kw-tag">占据(2)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">卷尺(0.19)、谈判(0.18)、我們(0.14)、我方(0.13)、100(0.10)、這個(0.09)、一個(0.09)、目标(0.08)、策略(0.07)、对方(0.07)、价格(0.06)、可以(0.06)、商务谈判(0.05)、我们(0.05)、訂購(0.05)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>2045</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-商务谈判.docx</div>
+                <p>商务谈判计划书
+一、谈判实践对象与内容：
+甲方：学生采购方
+乙方：二栋超市店员
+谈判主题：我方向乙方公司采购100个卷尺
+我方谈判的内容：定制100个有公司标识的卷尺，到货时间要在一周内
+二、信息收集：
+我们以二栋超市的卷尺为调查对象，与各种购物平台销售的卷尺进行对比，比如拼多多、淘宝、阿里巴巴，以下是产品市场调研的基本信息。
+产品类型：
+随身软皮尺。
+2、品牌与厂家：
+①学校二栋超市：其卷尺可定制，采用的公英双制，尺带材料是纤维，外壳材质为ABS。功能特点为自动回弹，自动卡位，防水。并提供分个包装，售后服务为包邮，品质险保障。拥有CE认证，价格为5元一个。
+②得力（deli）：其卷尺采用的公英双制，尺带材料是纤维，外壳材质为ABS，采用高分子聚合物质制成，优点是不易变形变色。功能特点为自动回弹，自动卡位。售后服务为“闪电退货·全场包邮·七天无理由退货·假一陪十”，还有品质险保证，得力还有700多家服务售后网点覆盖全国。得力旗下的产品拥有ISO9001质量管理体系认证。其价格为2.9元，两件8.7折。
+③晨光（M&amp;G)：其卷尺采用的公英双制，尺带材料是塑料，外壳材质为ABS。功能特点为自动回弹，自动卡位。售后服务为“闪电退货·全场包邮·七天无理由退货·假一陪十”，还有品质险保证，降价补差价。其价格为3.8元，2件8.5折。
+卷尺市场情况：
+电商平台：2-4元；专业卷尺市场：5-18元；线下实体店：5-8元.
+用户体验：
+我们通过在校园通上发送调查问卷，赠送一些小礼品，收集购买过其卷尺的学生的体验反馈。通过问卷，我们得知100%的学生用户认为尺子很有质感，测量时自动卡停，不会自动回弹；90%认为皮尺：小巧可爱，拉扯顺滑，刻度准确；87%认为卷尺质量好，性价比高。
+分析：
+从以上信息可以看出，学校二栋超市的卷尺与知名品牌对比，其材质、质量、功能售后服务不亚于知名品牌，得力与晨光
+... (共1935字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-商务谈判.pptx</div>
+                <p>人物对象介绍
+商务谈判实践计划书
+谈判视频
+谈判总结与心得
+采购经理
+谈判专家
+黄婉仪
+人物对象介绍
+采购助理
+谈判专家
+江玟姗
+摄影师
+谈判专家
+黄迎诗
+商务谈判计划书
+谈判主题
+定制100个有公司标识的卷尺
+到货时间要在一周内
+谈判目标
+最高目标：3.5元一个
+可能目标：4元一个
+基本目标：4.5元一个
+谈判策略与应对措施
+开局:
+方案一:感情交流式开局策略:通过谈及双方合作情况形成感情上的共鸣，把对方引入较融洽的谈判气氛中，创造互利共营的模式。
+方案二:采取进攻式开局策略：营造低调谈判气氛，明确指出有多家供应商竞争，开出XX元的报价，以制造心理优势，使对方处于主动地位。
+中期阶段
+红脸白脸策略:由两名谈判成员其中一名充当红脸,一名充当白脸辅助协议，把握住谈判的节奏和进程，从而占据主动。
+层层推进，步步为营的策略:有技巧地提出我方预期利益，先易后难，步步为营地争取利益。
+中期阶段
+把握让步原则:明确我方核心利益所在，实行以退为进策略，退一步进两步，做到迂回补偿，充分利用手中筹码，适当时可以退让承担运费来换取其它更大利益。
+突出优势:以资料作支撑，以理服人，强调与我方协议成功给对方带来的利益，同时软硬兼施，暗示对方若与我方协议失败，我方将立即与其它的供应公司谈判。
+谈判视频
+谈判总结与心得
+在与店员进行商务谈判订购100个公司标识的卷尺的过程中，我们深刻体会到了谈判的重要性。通过有效沟通和协商，我们成功达成了订单。首先，我们展示了对产品的了解和需求，表达了订购数量和质量的明确要求。其次，我们灵活应对店员提出的价格和交货时间方面的疑虑，最终达成了双方满意的协议。
+在谈判中，我们学会了倾听对方的意见，同时坚定地捍卫自己的利益，保持了良好的合作氛围。这次谈判不仅让我们感受到了商务谈判的挑战与乐趣，也提升了我们的沟通技巧和谈判能力。
+感谢观看</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-50c38aa6d4a988a08990cca3d7ec54e5.mp4</div>
+                <p>吃啥呀?這個整體一下不錯不錯,好像還可以出去挪口我們可以長一下臀部,一下臀部上腸可以給我們臂肢有一點點哇,臂肢在上面好的我是上台公司的財哥代表就是我們對你們這個人生的興趣可以了解一下你好,這感覺是用在你的臂肢的方式挺好的那您可以說一下您的期望價格,期望稅從我們想訂製這個捲池就是在這個捲池的上面,加上我們公司的標識Local請問有這個服務嗎?這是訂製服務是有的可以看一下你們公司的標識可以,您看一下這個圖案其實不算複雜就是我們公司是很賣卷的那請問怎麼收費呢?你要訂購幾個年?訂購100個,有什麼優惠嗎?100個,就是我們訂一個的宜宙價是5塊錢那你訂購100個的話,我可以給你4塊錢一個好的,您安排那請問怎麼包裝呢?是一個一個的還是一起打包裝?包裝的話,我們就是一個一個平台裝然後一小時做這樣子我們就用這個,這個都可以裝裝都可以,沒問題那請問你們保運費嗎?就是需要我們製作額外的運費嗎?運費的話,就是我們訂購100個那我也不說我們運費,就直接給你們保運謝謝還有一個問題,這是請問什麼時候呢?到貨呢?就是我們公司希望在5月1號前收到這提供貨我們做訂購服務的話大概是需要一種資訊由於你的訂單就大所以我可以去就為你夾緊製造為1號請客是可以謝謝那如果您這邊確定好的話就先支付200塊錢增金我殺你,支付保證可以好了,轉過去你可以進來這個地址裡這個是我們公司的地址可以那我們就我做一套吧對了,麻煩你們給我開一個手票可以多謝請多多指教</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-2">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英211商务谈判实习资料 - 商英211如来佛祖</h2>
+                    <p class="members">👥 成员：高芸、邓楚茵、汤庄婷</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:71%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 71%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_2.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_2.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>6.4</td>
+                <td><span class="kw-tag">价格(34)</span>、<span class="kw-tag">成本(10)</span>、<span class="kw-tag">利润(4)</span>、<span class="kw-tag">便宜(3)</span>、<span class="kw-tag">盈利(2)</span>、<span class="kw-tag">金额(2)</span>、<span class="kw-tag">性价比(2)</span>、<span class="kw-tag">预算(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>7.1</td>
+                <td><span class="kw-tag">合作(37)</span>、<span class="kw-tag">我们(33)</span>、<span class="kw-tag">双方(15)</span>、<span class="kw-tag">共赢(2)</span>、<span class="kw-tag">协作(1)</span>、<span class="kw-tag">共同(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>3.1</td>
+                <td><span class="kw-tag">合同(4)</span>、<span class="kw-tag">合理(2)</span>、<span class="kw-tag">条款(2)</span>、<span class="kw-tag">权利(1)</span>、<span class="kw-tag">义务(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>5.9</td>
+                <td><span class="kw-tag">长期(19)</span>、<span class="kw-tag">稳定(8)</span>、<span class="kw-tag">关系(8)</span>、<span class="kw-tag">未来(4)</span>、<span class="kw-tag">信任(2)</span>、<span class="kw-tag">长远(2)</span>、<span class="kw-tag">发展(2)</span>、<span class="kw-tag">忠诚(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.0</td>
+                <td><span class="text-muted">无命中</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.6</td>
+                <td><span class="kw-tag">策略(17)</span>、<span class="kw-tag">优势(3)</span>、<span class="kw-tag">压力(2)</span>、<span class="kw-tag">竞争(1)</span>、<span class="kw-tag">对手(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">奶茶(0.49)、谈判(0.14)、合作(0.13)、价格(0.10)、店老板(0.09)、学生(0.08)、品质(0.07)、杨枝(0.07)、我们(0.07)、订购(0.06)、策略(0.06)、长期(0.06)、店中(0.06)、团队(0.06)、双方(0.05)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>2643</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-高芸-邓楚茵-汤庄婷.docx</div>
+                <p>商务谈判实践计划书
+前言
+本计划书旨在规划并指导我们小组即将进行的商务谈判实践。我们将以严谨的态度、充分的准备，通过科学的策略和灵活的应对措施，努力实现我们的谈判目标。
+小组基本信息
+小组名称：如来佛组
+小组成员：邓楚茵，高芸，汤庄婷
+指导教师：邹鹏
+谈判实践对象与内容
+谈判对象：大学生与奶茶店老板
+谈判内容：社团长期订购奶茶的价格
+信息收集
+奶茶店经营状况
+分析奶茶店的主要消费群体及消费习惯。
+了解奶茶店的营销策略及市场定位。
+奶茶成本构成
+调研奶茶原材料的市场价格及供应商情况。
+估算奶茶加工、包装、配送等环节的成本。
+综合考虑人力、租金等固定成本。
+学生需求
+设计问卷，收集学生对奶茶的口味、价格、购买频率等需求信息。
+对收集到的数据进行整理和分析，提炼出关键信息。
+结合学生消费习惯和预算情况，制定针对性的谈判策略。
+信息分析
+结合目前的数据，我们可以尝试分析大学奶茶店中杨枝甘露和泰式奶绿的市场价格和供应商情况。
+首先，以喜〇为例，其杨枝甘露的价格可能高达19元/杯，这主要是因为其品牌效应和产品品质。而在一些小型或个体经营的奶茶店中，如蜜〇杨枝甘露的价格可能仅为八九元一杯，更注重性价比和实惠。而根据近期市场调查数据，大学奶茶店中泰式奶绿的价格大致在10元至25元之间。这个价格区间涵盖了不同品质和定位的奶茶产品。
+其次，关于供应商情况，大学奶茶店中的杨枝甘露供应商也呈现多样化特点。一些奶茶店可能选择直接从大型食材供应商处采购原材料，如新鲜的芒果、西柚、椰奶、绿茶粉、糖浆等，然后自行加工制作。这些大型供应商通常能够提供稳定的货源和相对合理的价格，同时也具备一定的品质保障。
+此外，还有一些奶茶店可能选择与专业的甜品加工商合作，由其提供已经加工好的杨枝甘露成品。这种方式能够节省奶茶店自行加工的时间和人力成本，同时也能够确保产品的品质和口感。
+综上所述，大学奶茶店中杨枝甘露的市场价
+... (共2326字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-高芸-邓楚茵-汤庄婷.pptx</div>
+                <p>商务合作谈判
+小组成员：商英211高芸/汤庄婷/邓楚茵
+Business Cooperation Negotiation
+商务谈判实践计划书
+谈判视频
+谈判总结与收获
+01
+02
+03
+目录
+商务谈判实践计划书
+01
+汤庄婷
+高芸
+邓楚茵
+奶茶店老板
+谈判对象
+以喜〇为例，其杨枝甘露的价格可能高达19元/杯，这主要是因为其品牌效应和产品品质。而在一些小型或个体经营的奶茶店中，如蜜〇杨枝甘露的价格可能仅为八九元一杯，更注重性价比和实惠。而根据近期市场调查数据，大学奶茶店中泰式奶绿的价格大致在10元至25元之间。这个价格区间涵盖了不同品质和定位的奶茶产品。
+奶茶成本构成
+信息收集
+信息收集
+大学奶茶店中的杨枝甘露和泰式奶绿供应商也呈现多样化特点。一些奶茶店可能选择直接从大型食材供应商处采购原材料，如新鲜的芒果、西柚、椰奶、绿茶粉、糖浆等，然后自行加工制作。这些大型供应商通常能够提供稳定的货源和相对合理的价格，同时也具备一定的品质保障。
+供应商情况
+76.79%
+团建中倾向有奶茶的人数
+15.86%
+63.47%
+每周消费奶茶频率为一周两到三次
+57.89%
+平均消费奶茶的金额在9-13元
+每周消费奶茶频率为一周五次
+信息收集
+希望在价格优惠的同时，确保奶茶品质不受影响。
+争取到更多的增值服务，提升学生对奶茶店的满意度和忠诚度。
+通过长期合作，建立与奶茶店老板的良好关系，为未来可能的合作打下基础。
+学生团队
+在保障利润的前提下，希望通过长期合作稳定客源，提高销售额。
+借助学生团队的宣传力量，提升奶茶店的品牌知名度和影响力。
+通过提供优惠政策和增值服务，吸引更多学生成为忠实顾客。
+双方需求分析
+奶茶店老板
+签订协议书
+议题三
+谈判议题制定
+确定长期订购奶茶的价格
+议题一
+每次订购的数量
+议题二
+最高目标
+实现长期订购奶茶的价格降低4元。
+建立长期稳定的合作关系，确保奶茶品质和供应稳
+... (共1450字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-高芸-邓楚茵-汤庄婷.mp4</div>
+                <p>邯凡篤酸体系摆舞团甜 simply严摊花枝苦我们这次来是想向我们设 сл和你的奶茶店进行成绩活动的一个商场哦 这样 按理打算怎么做就是因为我们社团会经常喜欢各种房间活动然后我们也很喜欢和你们的养殖干落和菜式奶味所以我们想看看能不能长期买你的奶茶然后希望可以给我们月流费房间投作是一个很好的学课那我想知道你的新购的数量和做法事业的时间是多久我们订购的数量其实每次都是确定的然后正好是45杯左右然后我们每个月都有一次房间当然其实因为我们订购的数量比较多然后我们就希望每杯奶茶的价格就会更快点我明白你们的需求看我们小哥法院要考虑到成本和利率每杯时间每一个块钱都会现实但如果你们能够指保地保证我们计算得够买量不许嫌负不分配金的话我就可以给到你们一个揉汇那老板也觉得在原价级口上每杯便宜3块钱是怎么样我们社团真的都很喜欢你们的两杯干落和菜式奶绿我们每一杯才卖15-16直接便宜3块钱这怎么能够呢其实我们还有认识其他的社团但是如果您能每杯便宜3块钱我们也可以有其他社团来帮助您如果您拉喜欢社团的房间您再拉多少人他们的房间的领域是怎么样我们还可以拉两个组织 三个社团然后他们每个学期固定的话是有一到两次的房间当然你们如果这家店有优惠的话他们肯定是会优先考虑你们的家店我可以同时担有几点要注意的第一 我可以在原价的级数可以担太几个但是每次都要宣布15岁左右然后要宣传我们这里有房间 有优惠那我们签个主持协议好的 请问那我们会把这次的结果上到我们社团然后再来安排这一杯还可以是您可以吗可以啊那我们先签一个合作译然后确定我们的合作意愿和出口条件可以 谢谢谢谢希望我们的合作能够顺利展开</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-3">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英211商务谈判实习资料 - 商英211煎炸炖组</h2>
+                    <p class="members">👥 成员：邱诗俊、吴淑君、邱越、郭依林</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:57%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 57%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_3.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_3.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>5.0</td>
+                <td><span class="kw-tag">价格(10)</span>、<span class="kw-tag">折扣(3)</span>、<span class="kw-tag">资金(1)</span>、<span class="kw-tag">性价比(1)</span>、<span class="kw-tag">降价(1)</span>、<span class="kw-tag">卖(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>5.7</td>
+                <td><span class="kw-tag">合作(13)</span>、<span class="kw-tag">双方(6)</span>、<span class="kw-tag">互利(2)</span>、<span class="kw-tag">我们(2)</span>、<span class="kw-tag">互惠(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>1.0</td>
+                <td><span class="kw-tag">条款(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>4.2</td>
+                <td><span class="kw-tag">稳定(3)</span>、<span class="kw-tag">关系(3)</span>、<span class="kw-tag">长期(2)</span>、<span class="kw-tag">信任(2)</span>、<span class="kw-tag">忠诚(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>1.0</td>
+                <td><span class="kw-tag">环境(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.4</td>
+                <td><span class="kw-tag">策略(7)</span>、<span class="kw-tag">压力(2)</span>、<span class="kw-tag">竞争(1)</span>、<span class="kw-tag">对手(1)</span>、<span class="kw-tag">强硬(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">我們(0.30)、牛杂(0.28)、谈判(0.14)、一個(0.13)、宣傳(0.10)、老板(0.09)、小姐姐(0.09)、优惠(0.09)、因為(0.08)、這個(0.08)、合作(0.08)、希望(0.07)、聚餐(0.07)、实践(0.07)、這邊(0.07)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>1529</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-邱诗俊-吴淑君-邱越-郭依林.docx</div>
+                <p>一、谈判实践对象及内容
+实践对象：荃牛煌牛杂店老板
+实践内容：为即将进行的同学聚餐争取价格优惠，并且合作推广牛杂店，提高销售额和知名度
+二、信息收集
+荃牛煌牛杂店地址位于钟落潭镇钟升横路，周围餐饮店密集，虽然有同类型牛杂小吃店铺，但是独一家做牛杂煲的店铺，适合作为正餐或聚餐的选择之一，价格亲民，贴近学生消费水平，性价比高。总体来说在学校内比较缺乏大面积的宣传曝光，比较依靠口口相传吸引学生群体，在经过宣传后预期能得到较好的客源提升，吸引新顾客。
+三、谈判目标
+最高目标：为即将进行的聚餐争取到7折或更低的折扣优惠，并且达成一项长期合作协议，让牛杂店在我们学校知名度提升，吸引更多学生通过前往店面就餐或者点外卖的方式吃到店里的美食，也使店铺获得稳定的销售额增长。
+可能目标：为即将进行的聚餐争取到7-8折的优惠，并达成一项短期合作协议，让牛杂店在我们学校内推广宣传，提高知名度。
+基本目标：为即将进行的聚餐争取到折扣优惠并达成一项互惠互利的协议，让学生能够以更优惠的价格享受到美味的牛杂。
+四、双方的隐蔽议程
+我方的隐蔽议程：
+1.作为常客，我希望能够与牛杂店建立稳定的合作关系，以获得更好的服务质量和价格优惠。
+2. 了解行业内部信息，通过与老板的交流，我希望能够更多地了解牛杂行业的市场动态和潜在的商业机会。
+3. 推广校园社团活动：我希望通过与牛杂店的合作，以后需要时能为校园社团的活动筹集资金或获取赞助。对于牛杂店来说，希望通过这次合作提高牛杂店的销售额和知名度。
+牛杂店老板的隐蔽议程：
+1. 扩大客户基础：老板希望通过与我建立联系，进一步拓展其在学生群体中的影响力，吸引更多的学生成为忠实顾客。
+2. 获取市场调研信息：老板可能希望从与我的交流中了解学生的消费习惯和偏好，以便更好地调整产品和服务策略。
+3. 探索线上销售渠道：随着电子商务的兴起，老板可能对如何将业务扩展到线上感兴趣，并
+... (共1500字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-邱诗俊-吴淑君-邱越-郭依林.pptx</div>
+                <p>商务谈判实践
+https://www.ypppt.com/
+PART 01
+谈判实践对象及内容
+信息收集
+谈判目标
+双方的隐蔽议程
+谈判策略与应对措施
+具体方案
+谈判方案书
+实践内容：为即将进行的聚餐争取价格优惠，并且合作推广牛杂店，提高销售额和知名度
+一、谈判实践对象及内容
+三、谈判目标
+1.作为常客，我希望能够与牛杂店建立稳定的合作关系，以让自身以及同学们获得更好的服务质量和价格优惠。
+2.希望通过这次谈判实践，能够锻炼自己的谈判技巧和商业思维能力。
+四、双方的隐蔽议程
+五、谈判策略与应对措施
+六、具体宣传方案
+PART 02
+PART 03
+PART 04
+实践心得与体会
+感谢观赏</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-邱诗俊-吴淑君-邱越-郭依林.mp4</div>
+                <p>【小姐姐】【小姐姐】【小姐姐】【小姐姐】【小姐姐】【小姐姐】老闆就是這樣我們下一周的劇場因為是我們十二個人能說比較多所以就是說想通過我們在學校裡面給你們做一個宣傳然後為我們這次的劇會也爭取到一個比較優惠的折扣你們看你有興趣嗎可以啊那這邊請我們宣傳就是如果宣傳的話因為我們之前社團也有過過相關的就是宣傳活動就是說想給你們做一篇微信的推文然後在朋友圈內進行轉發推文裡面可以包括一些店面的介紹啊產品介紹這些然後能吸引到一部分的學生然後通過幾站的方式比如說我們收集到了朋友圈38個點贊你們店面可以給到大家一個送小菜的優惠然後還有如果達到58個贊的話希望就是能在送小菜的基礎上給大家達到一個95折的優惠這樣子也能夠吸引到更多的學生來這邊就是有一個開始的嘗試那可以啊就是我要怎麼樣才能看到你們你們這邊會不會有財產的一些效果因為就是我了解到我們周圍的這個店面是我們周圍這一圈獨一家做牛大包的旁邊那些都是小吃所以說這個對於我們用餐的需求也是比較對口的是正反的然後大家如果說拿著這個子彈的朋友圈你也可以看到數點贊量有多少就可以看到我們的一個宣傳效果有了宣傳效果那你們的客源客流量自然也是提升的也會收穫到一個營業額這樣那麼不一樣那我們可以合作一下那你看一下就是我們下一周什麼個人這個你可以給到我們多大的優惠你就是打一個折95折餐因為我們這個宣傳的話學校裡面範圍也會比較大所以我們就是說希望因為其實我們這一組那希望得到一個75折的優惠看一下可以嗎我們這邊都是實實在在的價格要不這樣吧我們最低可以到我們這邊去發展這個給到發展做一個討厭也可以的可以解說就是一次的劇場就是因為也是學生周圍的話也是也會過來吃飯對那多的幫我們宣傳一下謝謝</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-4">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英212校内谈判实习材料 - 商英212-迪士尼在逃王子公组</h2>
+                    <p class="members">👥 成员：张渝淇、朱婉婷、李伊淇、伍圣燊</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">经济利益导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:67%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 67%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_4.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_4.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>6.7</td>
+                <td><span class="kw-tag">价格(24)</span>、<span class="kw-tag">成本(10)</span>、<span class="kw-tag">毛利(6)</span>、<span class="kw-tag">利润(5)</span>、<span class="kw-tag">定价(5)</span>、<span class="kw-tag">预算(4)</span>、<span class="kw-tag">回报(4)</span>、<span class="kw-tag">费用(4)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>6.2</td>
+                <td><span class="kw-tag">我们(26)</span>、<span class="kw-tag">合作(16)</span>、<span class="kw-tag">一起(9)</span>、<span class="kw-tag">双方(2)</span>、<span class="kw-tag">伙伴(1)</span>、<span class="kw-tag">联合(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>3.3</td>
+                <td><span class="kw-tag">合理(5)</span>、<span class="kw-tag">法律(2)</span>、<span class="kw-tag">道德(2)</span>、<span class="kw-tag">合法(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>4.8</td>
+                <td><span class="kw-tag">长期(9)</span>、<span class="kw-tag">品牌(8)</span>、<span class="kw-tag">未来(4)</span>、<span class="kw-tag">关系(4)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>3.2</td>
+                <td><span class="kw-tag">社会(6)</span>、<span class="kw-tag">公益(2)</span>、<span class="kw-tag">道德(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.1</td>
+                <td><span class="kw-tag">策略(7)</span>、<span class="kw-tag">让步(3)</span>、<span class="kw-tag">底线(2)</span>、<span class="kw-tag">市场份额(2)</span>、<span class="kw-tag">对手(2)</span>、<span class="kw-tag">竞争(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">瑞幸(0.30)、谈判(0.24)、社团(0.13)、咖啡(0.13)、赠品(0.11)、价格(0.07)、星巴克(0.07)、羽毛球赛(0.07)、钥匙扣(0.06)、确保(0.06)、我们(0.06)、合作(0.06)、商务谈判(0.05)、瑞心(0.05)、单价(0.05)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>2538</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-计划书-张渝淇-朱婉婷-李伊淇-伍圣燊.docx</div>
+                <p>商务谈判实践计划书
+谈判对象和内容
+本次谈判的实践对象是瑞幸咖啡，内容主要涉及到价格谈判和团购方案的细节。
+信息收集
+价格方面
+瑞幸招牌生椰拿铁，面价29元，小程序自动派发的券后显示12.9元。
+瑞幸定价低，做低利润高周转的模式，与星巴克相比，星巴克定价高，做高利润低周转的模式，根据2023年wind及公司财报分析，瑞幸的净利润甚至超过星巴克；
+瑞幸扣除原材料成本，毛利率高达56%。瑞幸的门店成本显著更低，密集小店模式，租金和运营成本占20%，而星巴克则是近40%；
+如果将原材料、折旧摊销、门店费用、外送费用，均视作成本项，扣除后，瑞幸的毛利率是25.7%；
+瑞幸最终的运营利润率是13.4%。
+赠品方面
+我们了解到瑞幸最近的联名活动有相应的赠品；
+作为羽毛球赛事部分奖项的奖品，以及羽毛球赛事前期宣传的集赞活动奖品，我们挑选了以下实用性较强的赠品类别：
+马克杯，冷感变色杯，钥匙扣，贴纸
+（具体选择，依据谈判节奏再做决定）
+谈判目标
+最高目标：单价5.5元，加上赠品马克杯，钥匙扣。
+可实现目标：单价6元-7.5元，加上赠品冷感变色杯，钥匙扣。
+3. 最低目标：单价7.9元，加上赠品贴纸。
+双方的隐蔽议程
+社团：
+1. 预算最大化：希望以较低的价格获得瑞幸咖啡的赞助或服务，以保证社团的财务状况良好。
+2. 长期合作：寻求与瑞幸建立长期合作关系，这样可以为未来活动的资金和物资方面获得一定支持。
+3. 增值服务：可能还想要争取一些增值服务，比如赠品这一类。
+4. 社团曝光：希望通过与瑞幸咖啡的合作提高社团羽毛球赛事的知名度。
+5. 社团利益：保守的预算管理，确保社团在财务上的自由度和活动的多样性。
+瑞幸：
+1. 品牌曝光：瑞幸咖啡希望借助羽毛球赛事宣传，提高品牌在学生中的知名度。
+2. 市场扩展：可能寻求扩大其在学生消费群体中的市场份额。
+3. 社会形象：想要通过支持学校活动来塑造公
+... (共1366字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-ppt-张渝淇-朱婉婷-李伊淇-伍圣燊.pptx</div>
+                <p>商务谈判
+瑞幸咖啡
+汇报人：
+迪士尼在逃王子公组
+谈判成员
+与对象的介绍
+商务谈判
+实践计划书
+01
+02
+谈判实践
+视频
+谈判总结与
+心得收获
+03
+04
+目录
+CONTENTS
+谈判成员与对象的介绍
+第一部分
+谈判对象
+瑞幸咖啡（luckin coffee）是中国领先的连锁咖啡品牌，始于2017年，总部位于厦门，以新零售模式运营，结合线上下单与线下实体店服务，提供高性价比、便捷的咖啡饮品及轻食，通过互联网思维实现快速扩张，门店数量已超过10000家。
+谈判成员
+伍圣燊（主谈判者）
+朱婉婷（次谈判者）
+张渝淇（顾问、拍摄人员）
+李伊淇（顾问、拍摄人员）
+谈判对象&amp;成员
+商务谈判实践计划书
+第二部分
+谈判对象和内容
+01
+03
+02
+谈判对象：
+瑞幸咖啡
+内容主要涉及：
+价格谈判
+团购方案
+信息收集
+瑞幸招牌生椰拿铁，面价29元，小程序自动派发的券后显示12.9元。
+瑞幸定价低，做低利润高周转的模式，与星巴克相比，星巴克定价高，做高利润低周转的模式，根据2023年wind及公司财报分析，瑞幸的净利润甚至超过星巴克；
+瑞幸扣除原材料成本，毛利率高达56%。瑞幸的门店成本显著更低，密集小店模式，租金和运营成本占20%，而星巴克则是近40%；
+如果将原材料、折旧摊销、门店费用、外送费用，均视作成本项，扣除后，瑞幸的毛利率是25.7%；
+瑞幸最终的运营利润率是13.4%。
+价格方面
+1.我们了解到瑞幸最近的联名活动有相应的赠品；
+2.作为羽毛球赛事部分奖项的奖品，以及羽毛球赛事前期宣传的集赞活动奖品，我们挑选了以下实用性较强的赠品类别：马克杯，冷感变色杯，钥匙扣，贴纸
+（具体选择，依据谈判节奏再做决定）。
+联名产品的包装与宣传策略
+谈判目标
+单价5.5元，加上赠品马克杯，钥匙扣。
+01
+最高目标
+单价6元-7.5元，加上赠品冷感变色杯，钥匙扣。
+02
+可实现目标
+单价6.9元，加上
+... (共2148字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-视频-张渝淇-朱婉婷-李伊淇-伍圣燊.mp4</div>
+                <p>Q1对于这次谈判实习有什么想法我们可以跟这团合作然后就是二次谈判就进行谈判Q2会考虑和什么商家进行合作学生挺多那个店的像什么库狄啊新的什么滋味落还有明学冰城还有鸡蛋奶茶店我觉得呢我还以为是一个一个很好的人因为我跟他跟他一起谈判我跟他一起谈判我跟他一起谈判我跟他一起谈判我跟他一起谈判我跟他一起谈判我跟他一起谈判我跟他一起谈判我跟他一起谈判我觉得瑞心挺好受的你好 我是羽毛球社团的秘书副部长这位是副部长我们社团准备大家听过瑞心咖啡同时希望往后能够达成长期合作很高兴你能不能对 瑞心没办法那你们大概知道听过多少分我们本次打算订购50杯咖啡我们有了解瑞心咖啡的价格证损但考虑到我们有大量的一个需求希望本次能够达到更优惠的价格我们计划选择是深淵拿姐单价是5.5一杯但是都在个学生还有运气了解 这样吧第一次合作为了表达我们社团的诚意单价6元一杯你觉得如何我们知道瑞心是低利润高周转的模式根据BIN的和各公司去年年报的数据瑞心的毛利率是可以达到56%的也就是说6块一杯的价格你们还是能挣3块3的保密我们前期还准备做一波预论距离方式是通过转发社团中中号的赛车链接来做一个提高伙伴希望瑞心能够提供联名的钥匙扣作为商品当然你们也可以通过本次机车活动收集潜在客户的数据以为进行更精确的市场游效卡特普的这个方案是合情的之后符合集赞 调整成组织跟瑞心的链接增进但是钥匙扣现在先到先的而且这种鞋需要先帮做瑞心的三个选择才装好好的 关于链取条件我们会做好详细且准确的说明那么我们之后定下6块一杯新链拿起的价格下周日指定时间可以送到指定地点详细的时间与地点我们会提前一天到之里面好的 那最后的部分但是你们是否愿意提前付款的链接我们可以现在付40%的定金咖啡送到后即可结为一款你看如何好的 同一款二座一块二座一块</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-5">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英212校内谈判实习材料 - 商英212乌托邦邦邦队</h2>
+                    <p class="members">👥 成员：黄铭心、陈婉琪、卢俊余、李晓晗</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:70%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 70%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_5.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_5.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>2.5</td>
+                <td><span class="kw-tag">利润(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>7.0</td>
+                <td><span class="kw-tag">我们(17)</span>、<span class="kw-tag">合作(6)</span>、<span class="kw-tag">双方(3)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>0.0</td>
+                <td><span class="text-muted">无命中</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>5.0</td>
+                <td><span class="kw-tag">品牌(4)</span>、<span class="kw-tag">长期(2)</span>、<span class="kw-tag">未来(2)</span>、<span class="kw-tag">关系(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.0</td>
+                <td><span class="text-muted">无命中</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>5.0</td>
+                <td><span class="kw-tag">策略(9)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">手工(0.31)、店长(0.31)、制品(0.27)、瑞幸(0.26)、谈判(0.21)、饮品(0.18)、议程(0.13)、我们(0.13)、咖啡(0.12)、策略(0.11)、换取(0.11)、店内(0.10)、隐藏(0.10)、目标(0.09)、合作(0.07)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>794</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-黄铭心_陈婉琪_卢俊余_李晓晗.docx</div>
+                <p>谈判对象
+瑞幸咖啡的店长
+谈判内容
+用我们自己制作的跟瑞幸咖啡相关的手工制品，与店长换取饮品。
+信息收集
+考察瑞幸店面装饰，无相关手工装饰品吸引顾客。
+了解店长什么时间在店内，找合适的时机谈判。
+谈判目标
+最高目标：店长向我们定制大量手工制品作为赠品。
+可能目标：以我们的手工制品换取一杯或多杯饮品，并争取未来的合作机会。
+最低目标：至少以我们的手工制品换取一杯饮品。
+双方的隐藏议程
+我们的隐藏议程： 除了获得饮品外，希望将我们的手工制品展示给瑞幸咖啡的客户，提升品牌曝光度。
+店长的隐藏议程： 考虑店内的利润和业绩，希望能够通过合作增加销售量和顾客满意度。
+谈判策略与应对措施
+策略1：打感情牌，称自己是瑞幸的忠实粉丝
+策略2：强调我们的手工制品的独特性和品质，以及它们与瑞幸咖啡品牌的相关性，从而增加交换的吸引力。
+策略3：提出长期合作的可能性，例如定期提供手工制品，并在瑞幸咖啡店内举办展示活动，以此增加店内的客流量和销售额。
+策略4：我们利用我们的手工制品为瑞幸宣传产品。例如：发朋友圈等各种社交平台。
+应对措施 ：如果店长表示不愿意进行交换，可以提出先试用再兑换。</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-黄铭心_陈婉琪_卢俊余_李晓晗.pptx</div>
+                <p>乌托邦邦邦
+汇报人：卢俊余、陈婉琪、黄铭心、李晓晗
+目录
+Contents
+01
+谈判方案
+成员信息
+01
+02
+谈判员   陈婉琪
+谈判员   黄铭心
+视频剪辑   卢俊余
+PPT制作   李晓晗
+03
+04
+谈判对象及内容
+店长：在仲恺开店工作5年，本人性格比较内向 。
+用我们自己制作的与瑞辛咖啡相关的手工制品，与店长换取饮品。
+信息收集
+考察瑞幸店面装饰，无相关手工装饰品吸引顾客。
+制定详细的谈判策略，包括如何引导对话、处理可能的异议等。
+了解店长在店内的具体时间段，以便选择一个合适的时机进行面对面的交流。
+谈判目标
+以我们的手工制品换取一杯或多杯饮品，并争取未来的合作机会。
+可能目标
+至少以我们的手工制品换取一杯饮品。
+最低目标
+最高目标
+店长向我们定制大量手工制品作为赠品。
+双方的隐藏议程
+我方的隐藏议程
+除了获得饮品外，希望将我们的手工制品展示给瑞幸咖啡的客户，提升品牌曝光度。
+店长的隐藏议程
+考虑店内的利润和业绩，希望能够通过合作增加销售量和顾客满意度。
+谈判策略
+1
+2
+4
+3
+打感情牌，称自己是瑞幸的忠实粉丝
+提出长期合作的可能性，例如定期提供手工制品，并在瑞幸咖啡店内举办展示活动，以此增加店内的客流量和销售额
+强调我们的手工制品的独特性和品质，以及它们与瑞幸咖啡品牌的相关性，从而增加交换的吸引力
+我们利用我们的手工制品为瑞幸宣传产品。例如：发朋友圈，抖音等各种社交平台
+谈判策略
+应对措施
+Q：如果以上策略都不管用，店长坚持表示不愿意交换怎么办？
+A：可以先退让，提出先使用后兑换
+谈判心得
+收获
+总结
+？
+我获得了什么呢？
+沟通的重要性以及如何有效地表达自己的需求。通过耐心和理性的沟通，我能够与他人建立共识，并达成双方都满意的交易。同时，我也学会了如何在谈判中保持礼貌和尊重，这对于建立良好的人际关系至关重要。
+谢谢观赏</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-黄铭心_陈婉琪_卢俊余_李晓晗.mp4</div>
+                <p>歐元…掉了下去過去的一班一個到周旁画面很香 INRO之司字幕by索兰娅</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-6">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英212校内谈判实习材料 - 商英212取个名有那么难吗队</h2>
+                    <p class="members">👥 成员：许静怡、何楚华、刘茜、梁晓晴</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">经济利益导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:69%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 69%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_6.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_6.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>6.9</td>
+                <td><span class="kw-tag">价格(22)</span>、<span class="kw-tag">卖(13)</span>、<span class="kw-tag">成本(7)</span>、<span class="kw-tag">预算(2)</span>、<span class="kw-tag">折扣(2)</span>、<span class="kw-tag">报价(2)</span>、<span class="kw-tag">收益(2)</span>、<span class="kw-tag">资金(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>6.6</td>
+                <td><span class="kw-tag">我们(24)</span>、<span class="kw-tag">合作(13)</span>、<span class="kw-tag">双方(5)</span>、<span class="kw-tag">共赢(1)</span>、<span class="kw-tag">协作(1)</span>、<span class="kw-tag">共同(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>2.0</td>
+                <td><span class="kw-tag">合理(2)</span>、<span class="kw-tag">道德(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>3.4</td>
+                <td><span class="kw-tag">长期(2)</span>、<span class="kw-tag">未来(2)</span>、<span class="kw-tag">关系(2)</span>、<span class="kw-tag">信任(1)</span>、<span class="kw-tag">持续(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.9</td>
+                <td><span class="kw-tag">道德(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.5</td>
+                <td><span class="kw-tag">策略(5)</span>、<span class="kw-tag">让步(3)</span>、<span class="kw-tag">压力(2)</span>、<span class="kw-tag">手段(2)</span>、<span class="kw-tag">优势(1)</span>、<span class="kw-tag">主导(1)</span>、<span class="kw-tag">控制(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">谈判(0.21)、牛奶(0.17)、小卖部(0.14)、对方(0.11)、30(0.11)、价格(0.10)、每箱(0.09)、我方(0.08)、我们(0.08)、谈至(0.07)、合作(0.07)、目标(0.07)、可以(0.07)、两块(0.06)、成本价(0.06)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>1761</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-许静怡_何楚华_刘茜_梁晓晴.docx</div>
+                <p>谈判策划书
+谈判对象
+我方：许静怡、刘茜、何楚华、梁晓晴
+对方：旧饭一楼小卖部阿姨
+谈判内容
+我校爱心社欲举办向敬老院老人献爱心活动。现向小卖部订购30箱仲浓牛奶，希望能够以最低的价格成交。
+信息收集
+采购需求：需要30箱牛奶用于爱心社探访敬老院慰问老人的活动，一楼小卖部是仲浓牛奶的经销商之一，并且价格合理，日期新鲜，大量购买可以获得更高折扣。
+选择原因：仲浓是仲恺农业工程学院出品的牛奶，有品质保证，并且代表学校形象，不仅可以加大对学校的宣传，以此慰问老人，更能贯彻落实我校“扶助农工”的校训。
+成本预算：30箱牛奶（每箱16瓶）的市场价为30*16*3=1440（元）
+谈判利益：若店长给予优惠，我们可以介绍其他部门的同学将此店作为部门的终身供货源，达成长期合作。
+对方需求：对方需在牛奶保质期前将当期所有牛奶处理完毕并获得收益，而小卖部更多的是单瓶销售，库存较多，若与我们达成合作，可以在短期内用“薄利多销”的营销手段达成目标。
+谈判目标
+最高目标：将每箱牛奶价格谈至低于成本价。
+可能目标：将每箱牛奶价格谈至成本价。
+基本目标：将每箱牛奶价格谈至市场价与成本价之间。
+隐蔽议程
+我方：隐藏我方基础目标；用来进行利益交换的具体措施。
+小卖部：隐藏影响成本的具体要素；隐藏或谎报真实的成本价格。
+谈判策略
+开局阶段：实事求是，表明来意。向小卖部阿姨展示我们购买商品的最终目的是为了给老人献爱心。
+报价阶段：根据了解到的市场行情价格及对小卖部的了解，给出一个希望的价格范围。
+磋商阶段：在对方不同意我方提出的条件时，适当让步，提供相应的解决方式或者补偿措施。比如提供宣传以及后续继续进行合作等。
+成交阶段：客观地以双方认可的价格和数量进行交易。
+应对措施
+在对方不同意我方价格时，提出给其进行宣传、介绍新客户及后续持续合作的方案进行补偿。
+反复向老板娘展示我们的最终目的以使其有所动摇。
+在开局阶
+... (共842字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-许静怡_何楚华_刘茜_梁晓晴.pptx</div>
+                <p>商务谈判策划书
+成员风采
+谈判策划书
+谈判对象
+一楼小卖部老板娘
+谈判内容
+我校爱心社欲举办向敬老院老人献爱心活动。现向小卖部订购30箱仲浓牛奶，希望能够以最低的价格成交。
+信息收集
+仲浓是仲恺农业工程学院出品的牛奶，有品质保证，并且代表学校形象，不仅可以加大对学校的宣传，以此慰问老人，更能贯彻落实我校“扶助农工”的校训。
+需要30箱牛奶用于爱心社探访敬老院慰问老人的活动，一楼小卖部是仲浓牛奶的经销商之一，并且价格合理，日期新鲜，大量购买可以获得更高折扣。
+30箱牛奶（每箱16瓶）的市场价为30*16*3=1440（元）
+采购需求
+选择原因
+成本预算
+信息收集
+对方需在牛奶保质期前将当期所有牛奶处理完毕并获得收益，而小卖部更多的是单瓶销售，库存较多，若与我们达成合作，可以在短期内用“薄利多销”的营销手段达成目标。
+若店长给予优惠，我们可以介绍其他部门的同学将此店作为部门的终身供货源，达成长期合作。
+谈判利益
+对方需求
+谈判目标
+最高目标：将每箱牛奶价格谈至低于成本价
+基本目标：将每箱牛奶价格谈至市场价与成本价之间
+可能目标：将每箱牛奶价格谈至成本价
+表明来意，实事求是，谈判最终目的是为了给敬老院老人献爱心。希望能够以有限的资金，更多地为老人们购买物资。
+开局阶段
+磋商阶段
+根据市场行情以及对于学校小卖部的了解，最大化地争取我方利益。
+报价阶段
+客观地以双方认可的价格和数量进行交易
+成交阶段
+谈判策略与措施
+谈判不是立场之争，是利益之争。在对方不同意我方提出的条件时，适当让步，提供相应的解决方式或者补偿措施。比如提供宣传以及后续继续进行合作等。
+我方
+双方隐蔽议程
+隐藏利益交换的具体措施
+小卖部
+隐藏真实成本价格
+↓
+↑
+隐藏最高目标
+↑
+↓
+隐藏影响成本的具体要素
+谈判总结
+心得收获
+谈判总结
+选择饭堂来作为谈判场所，使谈判无需过于正式，从而增进与对方的情感交流
+选择长方形
+... (共1589字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-许静怡_何楚华_刘茜_梁晓晴.mp4</div>
+                <p>我们是爱情社的 然后因为我们要组织去金老院去充好人 所以我们现在想在你这边订住我们的牛奶定三市场然后想问一下你这边市场价值怎么样 市场利乡的话就是有48块 但是我们现在想要跟多30项的话 跟我们说跟别人都会我们是想给金老院的老人最深爱心的 想说能不能价格再有会议因为我们也认识了部门的一些富的人 我们也可以让他来这边消费的 也是这样子可以集体可以订购一些很多的商品我们再提一点价格的话我们可以介绍更多其他的部门的来源 这边消费也可以其他的宣传的东西可以能到那里能到处很成本 过程等一个人份也是两块 两块三 两块二两块三现在想到不会印象 现在政治保险有什么令人 根本没问题 还要电费 是吧人工还要出金你再组织大年至少可以吧 是不是因为我们现在是给表演一下 想要说我们现在手上有的东西 想要有大的利益对 然后再这样子 比你们实在想 这边的价格再来给你 能不能让我配就这样这样的美国对低价格 刚刚说是两块八 但再低的话 我也只可以 这边的价格还是只能低到两块六两块六我一直在那三毛钱 你可以下来 要快速的那如果两块六 那我们就不再给你 来 试试看那我们就给你 给你多买三枝枪好 如果不太好的话 我们就是多给你 先给高楼宣传Nice</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-7">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英213班校内谈判实习材料 - 商英213班校内谈判实习材料</h2>
+                    <p class="members">👥 成员：见文件名</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:67%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 67%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_7.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_7.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>3.9</td>
+                <td><span class="kw-tag">价格(3)</span>、<span class="kw-tag">折扣(2)</span>、<span class="kw-tag">买(2)</span>、<span class="kw-tag">预算(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>6.7</td>
+                <td><span class="kw-tag">我们(25)</span>、<span class="kw-tag">合作(5)</span>、<span class="kw-tag">双方(5)</span>、<span class="kw-tag">互利(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>1.1</td>
+                <td><span class="kw-tag">承诺(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>1.9</td>
+                <td><span class="kw-tag">关系(1)</span>、<span class="kw-tag">品牌(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>1.9</td>
+                <td><span class="kw-tag">健康(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>3.1</td>
+                <td><span class="kw-tag">策略(4)</span>、<span class="kw-tag">优势(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">面包店(0.27)、谈判(0.27)、宣传(0.14)、实践(0.12)、我们(0.12)、然后(0.09)、推广(0.09)、02(0.08)、学生(0.08)、总结(0.08)、优惠(0.07)、朋友圈(0.07)、对象(0.07)、一瓶(0.06)、计划书(0.06)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>1312</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-商务谈判实践计划书.docx</div>
+                <p>商务谈判实践计划书
+一、引言
+作为学校的学生，我们希望能够与校园内面包店的老板进行商务谈判以争取一定的优惠。本计划书旨在概述谈判的主要内容和策略，以期达成双方都满意的协议。
+二、谈判实践对象与内容
+* 对象：旧饭三楼的面包店老板。
+* 内容：以为面包店进行宣传推广为前提，争取获得面包店产品的优惠。
+三、信息收集
+* 市场分析：通过研究校园内学生的消费行为，我们发现大学生对校园面包店的产品需求通常集中在便捷性、价格实惠、品种多样性以及健康营养方面。他们倾向于选择快速、方便的早餐或午后小吃，这种情况尤其出现在紧张的课程和考试期间。而在众多影响消费行为的因素中，价格是一个重要因素，因为学生通常有限的预算使他们更倾向于物美价廉的选择。其次宣传活动也起到相当大的作用，学生经常会因为食堂店铺的优惠推广而进行购买。
+* 对方信息：该面包店价格适中，产品新鲜，受到一部分寻求快速餐食的学生的欢迎。但因缺乏产品创新和宣传推广，客流量还有一定的提升空间。
+四、谈判目标
+* 最高目标：争取获得30%的产品折扣。
+* 可能目标：争取获得满10元送一瓶牛奶，满24元送一个面包的优惠。
+* 基本目标：至少获得10%的产品折扣。
+五、双方的隐蔽议程
+* 我们的隐蔽议程：通过与商家合作，获得一定的优惠。
+* 对方的隐蔽议程：通过与学生合作，增加面包店在校园内的曝光率和客流量。
+六、谈判策略与应对措施
+* 策略：强调宣传推广活动对面包店带来的潜在价值，如通过拉群、发朋友圈、社团活动等方式增加销量，为面包店提升品牌形象。
+* 应对措施：准备好对商家可能关心的问题进行回应，如宣传的具体方式（拉群进行推广、为产品精修图片发朋友圈宣传等）以及预期效果（为面包店提升客流量和销量）等。
+七、谈判过程
+* 开场：通过说明自己的购买频率来表达对该面包店产品的喜爱，表现出对合作的积极态度。
+* 讨论：详细说明宣传推广的具体计划
+... (共993字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-谈判ppt.pptx</div>
+                <p>商务谈判实践汇报
+1. 谈判成员与对象的介绍分析
+2. 谈判实践计划
+4. 总结与心得
+3. 谈判实践视频
+谈判成员与对象
+01
+01
+学生代表
+主谈判手：张康达
+副谈判手：黎超毅
+谈判成员与对象的介绍
+谈判对象
+面包店老板娘
+学生代表
+优势：了解学生的需求消费行为
+谈判对象
+谈判成员与对象的分析
+01
+谈判实践
+02
+谈判实践
+02
+谈判过程
+谈判实践
+02
+谈判过程
+谈判过程
+谈判实践
+02
+谈判实践
+02
+谈判过程
+谈判实践视频
+03
+谈判实践视频
+03
+出镜：
+张康达  黎超毅
+面包店老板娘
+视频拍摄&amp;PPT制作：
+邝馨霖
+视频剪辑：
+张康达
+计划书编制：
+郑洁茜
+谈判总结与心得
+04
+总结与心得
+04
+总结一
+总结二
+总结三
+做好准备
+通过详细的市场分析和对面包店的了解，我们得以制定出符合双方利益的谈判策略
+有效的沟通协商技巧
+通过倾听老板的意见和建议，我们能够及时调整提案，最终达成双方都满意的协议
+换位思考
+在谈判过程中，我们不仅学会了如何表达对合作的积极态度，同时也明白了在提出要求时需要考虑对方的立场和可能的隐蔽议程。</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-48ca81dc4a97e0e12965e3f261ddaf7a.mp4</div>
+                <p>霍騰在兩個日常氣做大家都年的節日在單體現場吃今天必須要說一句話趕時間先給老客惑你們也在吃對水就把他都喝了他說好吃好吃賣注真的好吃對藍油這個是款式吃老健康裡面的是蘋果蘋果因为学校就是你学的小贝所以你们以后的状况好就是我们可以帮你我们去帮宣传一下然后我们又会演好我们过下来小夜了是我们通过微信就是去帮你拉一些群然后做个宣传去发一些朋友圈会帮你精调好一些图片挑好 选好然后做好后期然后去帮你宣传做一些打通渠道对然后我有很多认识的就是我朋友圈基本都是学生都学校里的几百好人然后就是他们经常会有一些受访活动然后要订蛋糕府的你知道周围都算还有一些很多其他蛋糕圈然后我们就尽量都把他们的那些单都引到你这边在你是先进门道这样子的话就是对你这边的客观指导销路来说这个要然后我就希望就是我们因为你刚刚打开七八折都没有我们后面的话就可以是能不能就是说我们一周五次吧满十块钱你就给我们多一瓶油奶然后满二十块能送我们保免保养满一瓶这个鸡蛋做不了因为闹了满二十的话如果说生面包那可以吃一瓶可以吃一瓶因为在满十块钱就不看就不看满十块十二十三块十二十三那我们就第一个加很多满十二块钱其实以后就每周一次在你们这满十二块就送我们过一个牛奶然后满二十四块就多送我们一个面包干费了然后我们就为了帮你去做一个宣传后期宣传然后我们自己来就好就是如果是有碰到什么事情我也会其实跟你说过好的你感觉这话很不错我说一块你跟啥子你跟啥子啥子二十五吧我们把后面场景投作你这次也回不了多少钱了后面帮你直接帮你亮了其实也没多少那就二十五行吗来吧到你们了这咱们都走吗好</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-8">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英214班3组校内谈判实习材料 - 商英214 棒棒队</h2>
+                    <p class="members">👥 成员：见文件名</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">经济利益导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:51%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 51%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_8.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_8.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>5.1</td>
+                <td><span class="kw-tag">费用(9)</span>、<span class="kw-tag">价格(8)</span>、<span class="kw-tag">资金(6)</span>、<span class="kw-tag">利润(4)</span>、<span class="kw-tag">经济(3)</span>、<span class="kw-tag">营收(2)</span>、<span class="kw-tag">金额(2)</span>、<span class="kw-tag">买(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>4.3</td>
+                <td><span class="kw-tag">合作(6)</span>、<span class="kw-tag">双方(6)</span>、<span class="kw-tag">我们(5)</span>、<span class="kw-tag">共同利益(2)</span>、<span class="kw-tag">共赢(1)</span>、<span class="kw-tag">伙伴(1)</span>、<span class="kw-tag">互利(1)</span>、<span class="kw-tag">双赢(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>3.6</td>
+                <td><span class="kw-tag">合同(6)</span>、<span class="kw-tag">合理(3)</span>、<span class="kw-tag">责任(3)</span>、<span class="kw-tag">条款(2)</span>、<span class="kw-tag">公开(1)</span>、<span class="kw-tag">原则(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>3.7</td>
+                <td><span class="kw-tag">未来(4)</span>、<span class="kw-tag">维护(4)</span>、<span class="kw-tag">品牌(3)</span>、<span class="kw-tag">发展(2)</span>、<span class="kw-tag">关系(2)</span>、<span class="kw-tag">声誉(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.5</td>
+                <td><span class="kw-tag">安全(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.0</td>
+                <td><span class="kw-tag">优势(6)</span>、<span class="kw-tag">策略(5)</span>、<span class="kw-tag">限制(5)</span>、<span class="kw-tag">竞争(3)</span>、<span class="kw-tag">底线(1)</span>、<span class="kw-tag">压力(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">谈判(0.21)、奶茶(0.19)、這個(0.13)、我們(0.11)、经营(0.10)、店面(0.10)、转租(0.09)、租赁(0.07)、目标(0.05)、這樣(0.05)、店铺(0.05)、小雯(0.05)、我方(0.04)、一個(0.04)、了解(0.04)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>3245</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-商英214 郑佩妍.docx</div>
+                <p>关于租赁店面的谈判计划书
+谈判主题
+以大学生创业，租赁奶茶店店面，与老板洽谈价格为主题
+二、 谈判团队人员组成
+主谈：郑佩妍（小郑），陈绮雯（小雯）
+决策人：郑佩妍（小郑），陈绮雯（小雯）
+技术顾问：陈晓燕（小陈）
+三、 谈判内容：
+租赁条件：协商奶茶店的租赁条件，包括租金、租期、租  赁保证金、租金支付方式等。确保租金与市场价格相符，并选择适合的支付周期（如月付、季付）；
+租赁合同条款：讨论租赁合同中的具体条款，包括店铺装修和改造、店铺维修和维护、房屋保险和安全条例等；
+经营限制：了解和协商经营限制，如营业时间、噪音限制
+是否允许出售其他品类产品等；
+店铺布局和设备：商讨租赁期间对店铺的使用权限，包括
+店铺装修和布局，以及现有设备和设施的使用权及维护责任；
+续租和提前终止：讨论租赁期满后的续租条件以及提前
+终止合同的规定，包括违约责任和赔偿条款；
+物业管理和费用：商讨物业管理责任，包括公共区
+域的维护、清洁、保安等费用的分担方式；
+品牌和商标使用：协商租赁期间对奶茶店品牌和商标
+使用权限，以及使用限制和推广合作的可能性；
+四、信息收集
+市场调研：
+收集奶茶店所在地区的市场数据，包括租赁市场价格、市场需求、竞争情况和潜在客户群体；
+了解奶茶店的声誉和品牌形象，以及其在当地市场的竞争力和影响力；
+了解奶茶店的经营状况：
+收集奶茶店的经营数据，包括销售额、利润、客户反馈等，以评估店铺的潜在价值；
+了解奶茶店的经营模式、产品种类和服务质量，以确定未来的经营方向；
+谈判对象分析：
+收集奶茶店老板的背景信息，包括其经营风格、合作态度和谈判习惯；
+了解奶茶店老板的需求和期望，以寻找谈判的共同利益点和突破口；
+五、双方利益及优劣势分析
+我方核心利益：此次谈判转让费资金不高于45000元；
+签约期一年内B方店面所有权归A方所有并可以支配使用；
+原有店面设备部分归于A方所有。
+对方核心利益：
+... (共2186字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-商英214 陈绮雯.pptx</div>
+                <p>商务谈判
+之奶茶店租赁
+谈判成员
+小郑：主谈以及决策人
+小雯：主谈以及决策人
+小陈：技术顾问
+简介
+谈判A方：大学生创业者小郑，小雯，小陈（承租方）
+谈判B方：奶茶店店面老板老王（出租方）
+背景
+承租方背景：
+仲恺农业工程学院毕业生小郑，小雯和小陈，毕业后留广州发展，希望在高校园区庆达广场进行自主创业，希望能租奶茶店，店面大小需求约为30平方米，需要与奶茶店原店面老板老王进行商业谈判，盘下该店面。
+出租方背景：
+在仲恺农业工程学院庆达广场经营奶茶生意两年，积累了一定的资金，该奶茶店商铺产权归B方私人所有。由于经营规模扩大，转至市内发展开餐厅，想将奶茶店转租出去，方便其在市内区域继续经营其他事业。
+目录
+谈判过程及心得收获
+谈判内容以及目标
+谈判内容：
+租赁条件
+租赁合同条款
+经营限制
+店铺布局和设备
+续租和提前终止
+物业管理和费用
+品牌和商标使用
+谈判内容以及目标
+A方谈判的目标价格
+最高目标：45000
+可能目标：50000
+基本目标：55000
+谈判内容以及目标
+A方谈判目标：
+转让费压低至45000元人民币内；
+出租合同签订后，装修方面由A方后续负责，店面现有设备归我方所有；
+获取经营支持：作为新接手奶茶店的一方，希望能够从转租方那里获得一定的经营支持，比如提供经营上的建议；
+B方谈判目标：
+转让费50000；
+要求A方另行支付房屋维修押金1万元；
+承租期间的水电费用、物业费用由A方承担；
+经营方向：
+奶茶店的经营模式、产品种类和服务质量，以确定未来的经营方向；
+谈判对象背景信息分析：
+老板的背景信息--其经营风格、合作态度和谈判习惯；
+市场调研：
+市场数据--租赁市场价格、市场需求、竞争情况和潜在客户群体；
+谈判对象的需求和期望
+寻找谈判的共同利益点和突破口；
+影响力：
+奶茶店的声誉和品牌形象；
+经营状况：
+经营数据--销售额、利润、客户反馈等，以评估店铺的潜在价值
+... (共2280字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-商英214  陈晓燕.mp4</div>
+                <p>【自然】老闆你好我是這次大學生串頁的學生上一次我已經在微信裡說有意識足你這個種族的店面了解到你呢 想要去發展然後呢 種族的店面所以我們打算就是一個四萬五的價格去把你的店面租下來覺得可以嗎這個因為我們這個店面是是在營利的就是說你一接手它就可以營利的整個生意實際營業而已看到這上下的學生也比較多就是說是有了解到你是學生它是四萬幾的四萬五四萬五的價格確實有點不一樣你看 給個最低價五萬錢這樣就是說了解到這個位置這個流量五萬塊錢其實是不算貴的但是你也知道我們是大學生頭這串頁然後呢 也了解到老闆你是有心就不是我們這樣要不我們還是以四萬五的價格成交但是呢我們會以每個月大概百分之五的營收比如說我們因為你知道我們剛剛接手營業的肯定是不如老闆你這些有經驗的人來這麼多所以我們就想如果我們倆可以商量一個就是說有一個預期的營收然後這個預期的營收達到了超出了我們會以這個達到了超出的這個利潤的百分之十來作為這個你的一個收入你覺得可以這樣嗎就是原來是以四萬五千這樣的一個租金來租金一年的這個使用期其實這個方案是可以但是就是說如果是這樣的的話其實還是我覺得個人覺得是以五萬美金因為這個我們作者都知道因為這個營業肯定是能達到的所以說我們也不想說就是說你此事求是就是說你以五萬的接收的話我考慮你以這樣的此事去接收這個電源比較好這個老闆你店裡面的這些設施你有說有意要二手出手還是說搬到你新的店面我這邊過去的話就這些設備肯定不要了如果你不要的話就是說你如果在找額外的普進你說去處理這一批設備的話肯定會說費時費利我們想用那個卓教率百分之二十的這樣的一個加為想把你手上的這些設備收下來你覺得可以嗎這個沒有問題沒有問題是嗎好 非常謝謝那這一次我們的這個談判就以我們五萬就像你這個店面一年的時間然後呢再以百分之二十的這個折疚率收在你的設備還有以百分之一的利潤作為你的教學至今來達成這一次的談判覺得可以嗎可以謝謝你讓我略微出手我要幹嘛</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-9">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英214班3组校内谈判实习材料 - 商英214 艰难险组</h2>
+                    <p class="members">👥 成员：招子晴、欧金熙、杨子毅</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:71%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 71%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_9.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_9.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>5.2</td>
+                <td><span class="kw-tag">价格(12)</span>、<span class="kw-tag">成本(8)</span>、<span class="kw-tag">利润(7)</span>、<span class="kw-tag">收益(6)</span>、<span class="kw-tag">佣金(5)</span>、<span class="kw-tag">报价(3)</span>、<span class="kw-tag">资金(3)</span>、<span class="kw-tag">买(3)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>7.1</td>
+                <td><span class="kw-tag">合作(91)</span>、<span class="kw-tag">我们(38)</span>、<span class="kw-tag">双方(35)</span>、<span class="kw-tag">共赢(5)</span>、<span class="kw-tag">互利(5)</span>、<span class="kw-tag">共同(5)</span>、<span class="kw-tag">协作(4)</span>、<span class="kw-tag">联合(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>2.5</td>
+                <td><span class="kw-tag">合同(8)</span>、<span class="kw-tag">责任(2)</span>、<span class="kw-tag">合理(1)</span>、<span class="kw-tag">权利(1)</span>、<span class="kw-tag">义务(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>4.6</td>
+                <td><span class="kw-tag">长期(9)</span>、<span class="kw-tag">未来(8)</span>、<span class="kw-tag">关系(7)</span>、<span class="kw-tag">品牌(7)</span>、<span class="kw-tag">持续(5)</span>、<span class="kw-tag">发展(5)</span>、<span class="kw-tag">信任(3)</span>、<span class="kw-tag">口碑(2)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>1.8</td>
+                <td><span class="kw-tag">环境(5)</span>、<span class="kw-tag">社会(3)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.3</td>
+                <td><span class="kw-tag">策略(18)</span>、<span class="kw-tag">优势(12)</span>、<span class="kw-tag">威胁(3)</span>、<span class="kw-tag">对手(3)</span>、<span class="kw-tag">竞争(2)</span>、<span class="kw-tag">限制(2)</span>、<span class="kw-tag">压力(1)</span>、<span class="kw-tag">控制(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">面包店(0.21)、推广(0.21)、团队(0.20)、合作(0.15)、烘焙(0.11)、谈判(0.11)、商家(0.08)、爱心(0.07)、学生(0.06)、双方(0.06)、险组(0.05)、目标(0.05)、反馈(0.04)、活动(0.04)、视频(0.04)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>5401</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-招子晴_欧金熙_杨子毅 谈判计划书.docx</div>
+                <p>一、谈判团队介绍
+团队名称：艰难险组
+团队简介：团队由三名在校大三年级的学生组成，来自外国语学院商务英语专业，对涉及电子商务，国际贸易，跨文化交际，国际营销等诸多领域有一定了解，同时掌握一系列PS、PR技术，均有保利琶洲五金会展的实习经历，在多次社会实践和实习中掌握谈判基本能力。
+招子晴——团队成员
+曾在职业创新创业部门担任干事一职，协助学校组织招聘会。该成员熟识商务谈判的专业知识，乐于沟通，有较强的团队协作意识和高昂的工作热情。
+欧金熙——团队成员
+曾在学院创新创业部门担任干事一职，具备打造小红书个人IP的经验，善于运营策划和运营数据分析以及视频剪辑。该成员熟识商务谈判的专业知识，擅长收集信息统筹处理、撰写谈判策划书，工作态度认真负责，灵活处理各项运营事务。
+杨子毅——团队成员
+曾担任学校班委，积极参与班级管理、学生工作、创新创业课题及竞赛以及各类社会实践交流。该成员熟识商务谈判的专业知识，掌握一系列PS、PR技术，负责团队谈判视频的拍摄和剪辑，为人积极上进，善于与人交流。
+二、背景介绍
+团队简介：为积极响应国家鼓励高校大学生自主创业的号召，三名志同道合的大学生成立了名为“艰难险组”的创业团队，充分利用专业所学的微观经济学和国际市场营销学等商务知识，并结合自身学生身份的优势，计划在微信视频号、小红书、抖音等社交媒体平台发布一系列美食测评，为校内餐饮商家进行推广，有相当大的潜力增加合作品牌产品的销量。
+合作对象简介：位于甘萄园三层的“爱心烘焙”面包店有美味可口的烘焙糕点，价格亲民。与此同时甘萄园食堂有40家店铺入驻，尽管有大量在校学生作为主要消费人群，但由于竞争对手增多和校内铺位的月租金上涨，“爱心烘焙”目标客户正在缓慢流失，净利润大不如前，急需开拓新渠道宣传产品。
+谈判目的：以微信视频号、小红书、抖音等社交媒体账号推广引流潜在客户到“爱心烘焙”面包店消费这一合作同“爱心烘
+... (共5017字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-招子晴_欧金熙_杨子毅 汇报PPT.pptx</div>
+                <p>爱心烘焙
+艰难险组
+自媒体推广计划
+04
+团队介绍
+01
+02
+03
+推广计划、谈判策略、
+谈判实践视频、谈判后续
+“爱心烘焙”介绍
+谈判实践计划
+谈判总结与心得体会
+目录
+SWOT分析
+“艰难险组”团队介绍
+团队简介
+团队由三名外国语学院商务英语专业大三学生组成，对涉及电子商务，国际贸易，跨文化交际，国际营销等领域均有一定了解，掌握一系列PS、PR技术和谈判基本能力。
+招子晴——团队成员
+曾在职业创新创业部门担任干事一职，协助学校组织招聘会，乐于沟通，有较强的团队协作意识和高昂的工作热情。
+欧金熙——团队成员
+曾在学院创新创业部门担任干事一职，具备打造小红书个人IP的经验，善于运营策划和运营数据分析以及视频剪辑，擅长收集信息统筹处理、撰写谈判策划书，工作态度认真负责，灵活处理各项运营事务。
+杨子毅——团队成员
+曾担任学校班委，积极参与班级管理、学生工作、创新创业课题及竞赛以及各类社会实践交流，掌握一系列PS、PR技术，负责团队谈判视频的拍摄和剪辑，为人积极上进，善于与人交流。
+“爱心烘焙”介绍
+位于甘萄园三层的“爱心烘焙”面包店有美味可口的烘焙糕点，价格亲民。与此同时甘萄园食堂有40家店铺入驻，尽管有大量在校学生作为主要消费人群，但由于竞争对手增多和校内铺位的月租金上涨，“爱心烘焙”目标客户正在缓慢流失，净利润大不如前，急需开拓新渠道宣传产品。
+SWOT分析
+地理位置优势：爱心烘焙位于校内流量最大的饭堂，主要消费人群以学生为主。便于学生购买，节省时间。
+品牌认知度：经过较长时间的运营，面包店已经在学生中建立了良好的口碑和品牌形象，产品已经受到相当一部分学生的认可。
+产品多样性：店内提供多种口味的面包和糕点，满足不同学生的口味需求。并且配备微信小程序，可线上订购，以自提或外卖的形式便于销售。
+优势
+宣传不足：
+据团队观察走访，爱心烘焙可能缺乏足够的推广媒介，例如只在饭堂楼
+... (共3272字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-招子晴_欧金熙_杨子毅 谈判视频.mp4</div>
+                <p>读读读 读读读 读读读然后是一支男性组的会然后他高兴就曾经来过做一个推广和演唱合作然后首先请你自己介绍一下我们团队的成员杨智霆然后这个是我们的团队成员张子晴然后我们为在谈判中品质他的过滤永好协商的认证希望他们能有得到答案的不明然后接下来就请张子晴来为我们介绍一下我们这次谈判的一场目的我们团队呢您稍微接览一下主持一支中党活力的创意的年轻团队我们计划通过推广活动为您的面包店有助更多的潜在客户获大电池的支援度和顾客群体同时呢我们希望能在活动中和错货的一定的支持作为我们团队与您的第一名启动资金我们已经对您的店铺进行了深入的了解相信我们的合作能够带给您带来可观的商业价值那你们打算能不能推广我们的面包店啊我们计划通过社交媒体线下宣传和本地活动等多种逐渐将您的面包店打造成一购必须的网红店然后吸引更多的货货前来消费我们也很愿意经纪您的想法并和您的购通探索更多的推广渠道你们的面包店是多少那你们的面包店是多少我们这次在台湾之前就是做了不少的事业调研然后组织了我们双方的一个我们团队的负责量到网约以及您在面包店的运营的实际上我们决定报价为我们团队发布是一个推广率的一个完整的产品然后并不禀略它的点在两个白色的丝然后再加上如果有客户的运借我们团队又要为我们的道理发布原来消费或者先上定后定单我们的一笔定单收叙您在的办址二的办址做我们进来先出的一个用金那您的报价你给你报了但是我们不清楚我们能不能进出的产品我想说您的店想要在我们学校之一进中环境的激烈的情况下要定值生育土豹那在推广方面一定是有确定的要求的我们团队呢并在大学生之间的人计网都成网贩的找到了大量的目标乐故在推广信息的传播占有充足的优势而且我们团队的成员均具有创新思维和努力然后我们能够设计出新铭有趣的推广活动这不仅无时大学生会认为成本将在降低以上可以提高推广活动的这个性价比能够降低你们店的一个运营成本那我希望这段视频好好 下一个我可以把你们的合作方案
+... (共977字)</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="group-card" id="group-10">
+            <div class="card-header">
+                <div class="team-info">
+                    <h2>商英214班3组校内谈判实习材料 - 商英214班 poly满意组</h2>
+                    <p class="members">👥 成员：仇俊晴、谢旭琪、卢艺琳、吴如巧</p>
+                </div>
+                <div class="verdict">
+                    <div class="verdict-label">利益观判断</div>
+                    <div class="verdict-value">合作共赢导向</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" style="width:64%"></div>
+                    </div>
+                    <div class="confidence-text">置信度 64%</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="charts-row">
+                    <div class="chart-box">
+                        <h3>🕸 六维度雷达图</h3>
+                        <img src="charts/radar_10.png" alt="雷达图" loading="lazy">
+                    </div>
+                    <div class="chart-box">
+                        <h3>☁ 关键词云</h3>
+                        <img src="charts/wordcloud_10.png" alt="词云" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📋 维度分析详情</h3>
+                    <table class="dim-table">
+                        <thead>
+                            <tr><th>维度</th><th>得分</th><th>关键词命中</th></tr>
+                        </thead>
+                        <tbody>
+                            
+            <tr>
+                <td><span class="dim-dot" style="background:#FF6B6B"></span>经济利益导向</td>
+                <td>3.0</td>
+                <td><span class="kw-tag">提成(2)</span>、<span class="kw-tag">卖(2)</span>、<span class="kw-tag">利润(1)</span>、<span class="kw-tag">回报(1)</span>、<span class="kw-tag">金额(1)</span>、<span class="kw-tag">买(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#4ECDC4"></span>合作共赢导向</td>
+                <td>6.4</td>
+                <td><span class="kw-tag">合作(20)</span>、<span class="kw-tag">我们(20)</span>、<span class="kw-tag">双方(6)</span>、<span class="kw-tag">双赢(2)</span>、<span class="kw-tag">协同(2)</span>、<span class="kw-tag">互惠(2)</span>、<span class="kw-tag">协作(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#45B7D1"></span>公平公正导向</td>
+                <td>2.1</td>
+                <td><span class="kw-tag">合理(4)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#96CEB4"></span>长期关系导向</td>
+                <td>3.6</td>
+                <td><span class="kw-tag">长期(5)</span>、<span class="kw-tag">关系(3)</span>、<span class="kw-tag">信任(2)</span>、<span class="kw-tag">回头客(1)</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#FFEAA7"></span>社会责任导向</td>
+                <td>0.0</td>
+                <td><span class="text-muted">无命中</span></td>
+            </tr>
+            <tr>
+                <td><span class="dim-dot" style="background:#DDA0DD"></span>竞争对抗导向</td>
+                <td>4.4</td>
+                <td><span class="kw-tag">策略(8)</span>、<span class="kw-tag">优势(4)</span>、<span class="kw-tag">底线(2)</span>、<span class="kw-tag">让步(2)</span>、<span class="kw-tag">竞争(1)</span>、<span class="kw-tag">对手(1)</span></td>
+            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="detail-section">
+                    <h3>🔑 TF-IDF 关键词 Top 15</h3>
+                    <p class="tfidf-list">谈判(0.27)、烧烤(0.24)、我們(0.20)、糖水(0.14)、周哥(0.11)、我方(0.10)、合作(0.09)、对方(0.08)、后门(0.06)、小摊(0.06)、目标(0.06)、我们(0.05)、生意(0.05)、老板(0.04)、分析(0.04)</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>📊 文本统计</h3>
+                    <p>总词数：<strong>2231</strong></p>
+                </div>
+
+                <div class="transcript-section">
+                    <h3>📝 原文数据（计划书 / PPT / 视频转录）</h3>
+                    <button class="transcript-toggle" onclick="this.nextElementSibling.classList.toggle('show'); this.textContent = this.nextElementSibling.classList.contains('show') ? '🔼 收起原文' : '🔽 展开原文';">🔽 展开原文</button>
+                    <div class="transcript-content">
+                        
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📄 计划书文本</span> 计划书-商务谈判实践计划书.docx</div>
+                <p>2023-2024学年度下学期国际商务谈判实践计划书
+谈判实践对象与内容
+谈判日期:2024. 4.22-4.25
+谈判对象:后门烧烤档老板周哥
+小组成员：仇俊晴、谢旭琪、卢艺琳、吴如巧
+谈判内容:就与烧烤档合作，在其店内设立糖水小摊方面进行协商洽谈，实现利益最大化或合理化；取得对方的信赖，并建立长期合作关系。
+谈判地点：后门烧烤档内
+信息收集
+调查后门烧烤档的客流量和客群偏好
+了解后门烧烤档的市场规模、经营模式和合作历史
+烧烤档的主要营业时间
+烧烤档顾客需求和顾客满意度
+附近烧烤档竞争对手的情况
+双方需求分析：
+我方（poly满意组）：在烧烤档内开设糖水小摊，利用烧烤档客流量资源。
+对方（烧烤档老板）：菜式缺乏新奇感，需提高自身竞争力。
+谈判议题制定：
+就烧烤档老板周哥是否同意我们在其店内开设糖水小摊一事展开谈判，并取得对方的信赖，希望建立长期合作关系。
+谈判目标设计：
+最高目标：达成长期合作协议，成功设立糖水小摊，实现双赢目标。
+可行目标：对方同意通过小程序，菜单，朋友圈等形式宣传我方糖水，确保糖水摊的流量优势和曝光度。
+基本目标：达成初步合作意向，安排后续洽谈和和合作细节。
+双方的隐蔽议程：
+通过感情策略（老顾客、老乡等）让对方卸下防备，做出让步。
+实施角色策略，成员分别扮演红白脸，尽可能在协商过程中，达到我方利益最大化。
+对方认为会影响其主要业务，客流以及形象，营业秩序。
+我方担心合作条件不利于利益，曝光度不足，知名度不够。
+谈判策略与应对措施：
+谈判策略
+我方优势下：
+强调互惠性，如我们的糖水摆摊能够为后门烧烤档带来的额外收入和客流增长，从而为我们争取更有利的合作条件。
+强调是与学生合作，并帮助在校内宣传，挖掘潜在用户，提高对方在我校的知名度与信任度。
+我方劣势下：
+强调我们是合作，协同营销，是对于烧烤档主营业务的互补，而非是商家间的直接竞争。
+强调我们不会占用店
+... (共1105字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">📊 PPT文本</span> PPT-仇俊晴_谢旭琪_卢艺琳_吴如巧.pptx</div>
+                <p>商务谈判实践
+优品PPT
+Made by 仇俊晴 谢旭琪 卢艺琳 吴如巧
+Poly满意组
+谈判方案书内容
+谈判视频
+谈判实践心得与体会
+目录/content
+01 谈判方案书内容
+谈判成员之一，谈判中主要负责谈判输出。
+仇俊晴
+谈判成员之一，主要负责计划书的细节修订。
+谢旭琪
+谈判成员之一，主要负责谈判对象的信息收集
+卢艺琳
+谈判成员之一，谈判中主要负责视频拍摄，打感情牌。
+吴如巧
+谈判成员的介绍与分析
+“
+”
+周哥，茂名化州人，从事烧烤行业数年，在仲恺后门开设一家烧烤档，因其菜品种类丰富、口味绝佳深得同学们的喜爱和青睐。
+谈判对象的介绍与分析
+后门烧烤档老板——周哥（烧烤一哥）
+下午16：30-次日1：30
+营业时间
+夜幕还未完全降临，烧烤档就已经烟雾缭绕，香气四溢。顾客们围坐一桌，欢声笑语不断，生意异常火爆。顾客里有周围学校的学生，也有附近居住的村民。深夜，烧烤档仍然灯火通明，座无虚席，热闹的气氛和美食的香气吸引着源源不断的食客。
+客流量
+谈判对象的信息收集
+菜品分为烤肉类、烤青菜类、小炒类、粥类、小吃类、炒粉类、酒水类和饺子类，种类丰富，但缺乏糖水类，比如杨枝甘露、绿豆沙等。
+菜品分析
+谈判对象的信息收集
+周哥烧烤档可以线下点单，也可以线上小程序自助下单再配送到宿舍门口，非常方便。
+下单渠道
+周哥烧烤档更新外卖活动，满一定金额会免费赠送饮料、粥品等。
+外卖活动
+谈判对象的信息收集（经营模式）
+因为周哥烧烤档开设在后门，考虑到同学们的距离问题，周哥会贴心安排专车接送，风雨无阻。
+为了保证是新鲜的菜品，周哥每天早上凌晨4点准时去拿货。
+请在此输入文字
+谈判对象的信息收集（人格魅力）
+请在此输入文字
+谈判双方需求分析和谈判议题制定
+我方（poly满意组）：
+在烧烤档内开设糖水小摊，利用烧烤档客流量资源。
+对方（烧烤档老板）：
+菜式缺乏新奇感，需提高自身竞争力。
+双方需求分析
+... (共1783字)</p>
+            </div>
+            <div class="transcript-box">
+                <div class="source-label"><span class="badge">🎬 视频转录</span> 视频转录-仇俊晴_谢旭琪_卢艺琳_吴如巧谈判过程.mp4</div>
+                <p>和其望目標之間的空間對於談判者來說相當於獎勵區間談判者是我們嗎?對獎勵區間就是一般來說就是談判者接受這個吧是如果我們盡全力的話那個可惜目標是我們可以達到的就是談判者盡全力爭取到的目標全力爭取到的目標嗨 周哥你好又見面了我們之前就有就是實際聯繫你說想跟你合作所以今天我們就來當面的玩一下這個嗨 你好 同學那你們是想做什麼的呢我們今天要在你們店內設立一個糖水小攤做一些簡單的屋洞水餃所以大家可以知道的周哥 你在那邊玩就好了為什麼要到我店裡面呢那之前還不是想說那你這裡生意好嗎但我們大陸三年在這裡吃的也不少了然後我們又是老鄉一場了生意有多好 到來都知道的了謝謝同學們家但是這瓶水這種東西我們也可以自己做我們有觀察過你的生意情況也看到大部分時間的是生意火爆的有時候甚至跑回來如果等時間過的話可能會增加你的時間勞動力成分但是其實我們沒有想到增加瓶水就類型的但是你看現在馬上就到夏天了嘛跟糖水是比較消暑然後解膩的然後像燒烤加糖水這樣的組合我覺得還是可以試一下說是這麼說到我店裡面給了你們的位置生意也是你們的跟我好像沒什麼關係那如果你能搞完做個搭我有什麼同意呢當然我們會給你一次特別費用然後所有的資料和設備都有我們準備會開始跑嗎聽上去還是可以我們要再想想好嗎開設新的品品橋單給你考到那來試試就用很快的對 說明大家也相信你這樣子然後我們還可以推出新的新的男生的活動的產品生意對也好好的而且很多同學來吃坐下坐下應該是這樣的搭配到正經成立嘛我們剛剛已經商討了一下如果達到特定利潤的時候我們會給你提成這當然有不太包含現在可以這樣可以當成成立我們要不要打招呼這把拼得厲害了其實有什麼拼但是你身邊給我們請請我幫你按一下這應該是一般的東西對啊很費啊不懂得吃這些計算我們會稍後再討論好一些細節我們可以下次再說那麼先預祝我們做一塊兒做一塊兒</p>
+            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+</div>
+
+<div class="footer">
+    <p>本报告由 Python 自动生成 | 分析方法：关键词频率 + TF-IDF + 六维度利益观模型</p>
+    <p>数据来源：21级商英谈判课程考核材料（docx + pptx）</p>
+</div>
+
+</body>
+</html>
